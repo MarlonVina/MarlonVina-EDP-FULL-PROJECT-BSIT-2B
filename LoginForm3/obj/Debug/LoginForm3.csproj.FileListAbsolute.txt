@@ -1,0 +1,10 @@
+C:\Users\Junnie\source\repos\LoginForm3\LoginForm3\obj\Debug\LoginForm3.csproj.AssemblyReference.cache
+C:\Users\Junnie\source\repos\LoginForm3\LoginForm3\obj\Debug\LoginForm.Form1.resources
+C:\Users\Junnie\source\repos\LoginForm3\LoginForm3\obj\Debug\LoginForm3.Properties.Resources.resources
+C:\Users\Junnie\source\repos\LoginForm3\LoginForm3\obj\Debug\LoginForm3.csproj.GenerateResource.cache
+C:\Users\Junnie\source\repos\LoginForm3\LoginForm3\obj\Debug\LoginForm3.csproj.CoreCompileInputs.cache
+C:\Users\Junnie\source\repos\LoginForm3\LoginForm3\bin\Debug\LoginForm3.exe.config
+C:\Users\Junnie\source\repos\LoginForm3\LoginForm3\bin\Debug\LoginForm3.exe
+C:\Users\Junnie\source\repos\LoginForm3\LoginForm3\bin\Debug\LoginForm3.pdb
+C:\Users\Junnie\source\repos\LoginForm3\LoginForm3\obj\Debug\LoginForm3.exe
+C:\Users\Junnie\source\repos\LoginForm3\LoginForm3\obj\Debug\LoginForm3.pdb
