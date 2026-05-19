@@ -1,5 +1,7 @@
 ﻿using LoginForm3;
+using MySql.Data.MySqlClient;
 using System;
+using System.Data;
 using System.Windows.Forms;
 
 namespace LoginForm
@@ -18,6 +20,8 @@ namespace LoginForm
             InitializeComponent();
         }
 
+        database db = new database();
+
         private void btnLogin_Click(object sender, EventArgs e)
         {
             if (tbUsername.Text == "")
@@ -34,29 +38,34 @@ namespace LoginForm
 
             else
             {
-                for (int x = 0; x < userCredentials.Length; x++)
+                DataTable dt = db.ExecuteReturnQuery("SELECT * FROM tbllogin_credentials WHERE user_username = @uname AND user_password = @pword AND is_active = 1;",
+                    new MySqlParameter("@uname", tbUsername.Text),
+                    new MySqlParameter("@pword", tbPassword.Text));
+
+                if (dt.Rows.Count == 1)
                 {
-                    if (userCredentials[0, x] == tbUsername.Text)
-                    {
-                        if (userCredentials[1, x] == tbPassword.Text)
-                        {
-                            MessageBox.Show("Welcome " + userCredentials[0, x] + " from " + userCredentials[1, x]);
-                            frmHome home = new frmHome();
-                            this.Hide();
-                            home.Show();
-
-
-                            break;
-                        }
-                    }
-                    else
-                    {
-                        MessageBox.Show("Invalid username/password");
-                        break;
-                    }
+                    frmHome frm = new frmHome();
+                    this.Hide();
+                    frm.Show();
+                }
+                else
+                {
+                    MessageBox.Show("Invalid Username or Password!");
                 }
             }
 
+        }
+
+        private void Login_Load(object sender, EventArgs e)
+        {
+            if (db.TestConnection() == true)
+            {
+                MessageBox.Show("Connected to Database");
+            }
+            else
+            {
+                MessageBox.Show("Database Connection Failed!");
+            }
         }
     }
 }
